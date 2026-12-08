@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+    <html lang="fr">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <title>Currency Pro</title>
+            <style>
+                *{
+                    box-sizing:border-box
+                }
+                body{
+                    margin:0;
+                    background:#07111f;
+                    color:white;
+                    font-family:Arial;
+                    display:flex;
+                    justify-content:center;
+                    align-items:center;
+                    min-height:100vh
+                }
+                .app{
+                    width:430px;
+                    padding:25px;
+                    background:#101d30;
+                    border-radius:20px;
+                    box-shadow:0 20px 60px #0006
+                }
+                h1{
+                    color:#00d9ff
+                }
+                input,select{
+                    width:100%;
+                    padding:14px;
+                    margin:7px 0 15px;
+                    background:#07111f;
+                    color:white;
+                    border:1px solid #263c56;
+                    border-radius:8px
+                }
+                button{
+                    width:100%;
+                    padding:14px;
+                    border:0;
+                    border-radius:8px;
+                    background:#00d9ff;
+                    font-weight:bold;
+                    cursor:pointer
+                }
+                .result{
+                    margin-top:25px;
+                    font-size:32px;
+                    font-weight:bold
+                }
+                .rate{
+                    color:#91a0b2;
+                    margin-top:10px
+                }
+            </style>
+        </head>
+        <body>
+            <div class="app">
+                <h1>💱 Convertisseur de monnaie Pro</h1>
+                <label>Montant</label>
+                <input id="amount" type="number" min="0" placeholder="100">
+                <label>De</label>
+                <select id="from">
+                    <option>EUR</option>
+                    <option>USD</option>
+                    <option>GBP</option>
+                    <option>XAF</option>
+                </select>
+                <label>Vers</label>
+                <select id="to">
+                    <option>XAF</option>
+                    <option>EUR</option>
+                    <option>USD</option>
+                    <option>GBP</option>
+                </select>
+                <button onclick="convert()">
+                    Convertir
+                </button>
+                <div class="result" id="result">—</div>
+                <div class="rate" id="rate">
+                    Taux non chargé
+                </div>
+            </div>
+            <script>
+                /*
+                Pour une vraie version production :
+                remplacer cette fonction par un appel API.
+                Exemple d'architecture :
+                fetch("/api/rates?base="+from.value)
+                .then(...)
+                */
+                const ratesToEUR={
+                    EUR:1,
+                    USD:0.86,
+                    GBP:1.15,
+                    XAF:0.001524
+                };
+                function convert(){
+                    let value=Number(amount.value);
+                    let source=from.value;
+                    let target=to.value;
+                    if(!value){ 
+                        result.textContent="Entre un montant.";
+                        return; 
+                    }
+                    let inEUR=value*ratesToEUR[source];
+                    let converted=inEUR/ratesToEUR[target];
+                    result.textContent=converted.toLocaleString("fr-FR",
+                    {
+                        maximumFractionDigits:2
+                    })+" "+target;
+                    rate.textContent="Conversion "+source+" → "+target;
+                }
+            </script>
+        </body>
+</html>
